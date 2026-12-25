@@ -253,13 +253,7 @@ function coEmail(){const p=sel(),b=priceFor(p,0),t=priceFor(p,D.disc),u=n=>n.toF
 <div class="psf2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3f9308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Pay Safe &amp; Secure with Stripe</div></div>`;
  tick();$('#cx').classList.add('ring');$('#pay').onclick=()=>{
   track('checkout_continue',{planId:D.sel});
-  /* TODO: Stripe confirm here. On success: fire Purchase event, then upsell() */
-  const b=$('#pay');b.textContent='Processing...';b.disabled=true;setTimeout(upsell,600)}}
-function upsell(){track('Purchase',{value:priceFor(sel(),D.disc),currency:'USD',content_name:sel().name,content_ids:[D.sel]});
- $('#cstep').innerHTML=`<div style="text-align:center"><p style="color:var(--green);font-weight:700;margin-top:24px">✓ Payment Confirmed!</p><h2 style="text-align:center">Add The Documentation Workbook</h2><p style="color:var(--body)">Six printable worksheets to turn scattered texts, missed visits and late-night notes into a calm, court-ready record for your attorney.</p><p style="font-size:32px;font-weight:700;margin-top:12px">$9.00</p><p class="fine" style="margin:0">One-time charge</p>
-<ul class="upl"><li>The First 72 Hours protocol</li><li>Factual Event Log your attorney can use</li><li>Evidence &amp; Source Index</li><li>Month-by-month Working Chronology</li><li>Attorney Consultation Prep questions</li><li>Next Actions &amp; 30-Day Plan</li></ul>
-<button class="big" id="add" style="position:static">ADD TO MY ORDER FOR $9</button><br><button class="lnk" id="no">No thanks, take me to my plan</button></div>`;
- $('#add').onclick=()=>{/* TODO: one-click $9 charge on saved card */track('workbook_purchased',{amount:900,currency:'USD'});location.href='account.html'};
- $('#no').onclick=()=>{location.href='account.html'}}
+  /* TODO: Stripe confirm here. On success: fire Purchase event */
+}}
 paint();tick();
 </script></body></html>

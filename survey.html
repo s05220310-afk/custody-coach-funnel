@@ -179,12 +179,16 @@ function bind(s){const A=a=>document.querySelectorAll(a),nx=$('#nx');
   nx.onclick=()=>{track('SurveyProgress',{step:S.i+1,total_steps:50,percent_complete:Math.round((S.i+1)/50*100)});next()}}
  if(['info','logos','expert','proof','profile'].includes(s.t)){nx.onclick=()=>{if(s.t==='info')track('SurveyProgress',{step:3,total_steps:50,percent_complete:6});next()}}
  if(s.t==='email'){const f=()=>{const v=$('#in').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('#er').textContent='Please enter a valid email address';return}
-  /* Dummy form: nothing is sent or stored. Just moves to the next step. */ next()};nx.onclick=f;$('#in').onkeydown=e=>{if(e.key==='Enter')f()}}
+  S.email=v;next()};nx.onclick=f;$('#in').onkeydown=e=>{if(e.key==='Enter')f()}}
  if(s.t==='name'){const f=()=>{const v=$('#in').value.trim();if(!v){$('#er').textContent='Please enter your first name';return}
-  localStorage.setItem('custodycoach_remembered_name',v);ans('name',v);track('capture_complete',{slideId:'name'});next()};nx.onclick=f;$('#in').onkeydown=e=>{if(e.key==='Enter')f()}}
+  localStorage.setItem('custodycoach_remembered_name',v);ans('name',v);track('capture_complete',{slideId:'name'});saveLead(v);next()};nx.onclick=f;$('#in').onkeydown=e=>{if(e.key==='Enter')f()}}
  if(s.t==='chart')nx.onclick=()=>{track('SurveyProgress',{step:50,total_steps:50,percent_complete:100});sessionStorage.setItem('custodycoach:survey',JSON.stringify({a:S.a,g:S.g}));location.href='plan.html'+location.search};
  if(s.t==='loading')runLoading();
 }
+/* Saves the survey in the app. Never blocks the funnel. */
+function saveLead(first_name){const answers={...S.a};delete answers.name;
+ fetch('https://custody-coach.pages.dev/api/lead',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({email:S.email,first_name,parent_role:S.g,answers})})
+ .then(r=>r.ok?r.json():null).then(d=>{if(d&&d.id)sessionStorage.setItem('custodycoach:lead',d.id)}).catch(()=>{})}
 function runLoading(){const Qs=[['finishStarted','Are you inclined to finish what you start?'],['knowsAlienation','Are you familiar with parental alienation?'],['openToSupport','Are you open to additional support?']],
  names=['Setting goals','Choosing priority areas','Building your plan'],done=['Goals','Priority areas','Building your plan'],T=[['Something a judge could actually read','Alex Morgan','It turned six months of texts and screenshots into something a judge could actually read in ten minutes. That changed the conversation in our hearing.'],['Attorney one day, therapist the next','Emma Carter',"Some days I need Judy to be my attorney, analyzing custody violations with cold precision. Other days I need her to be my therapist, helping me process the trauma. She's both."],['Case closed','Daniel Brooks','Opposing counsel tried to claim our text message evidence was fabricated. My client pulled up Custody Coach, clicked View Source, and showed the judge the original iPhone backup with a matching hash.']];
  const star='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#21a258"/><path fill="#fff" d="M12 4.6l2.2 4.7 5.1.6-3.8 3.5 1 5.1-4.5-2.5-4.5 2.5 1-5.1-3.8-3.5 5.1-.6z"/></svg>',

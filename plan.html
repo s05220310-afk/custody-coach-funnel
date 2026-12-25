@@ -153,14 +153,14 @@ h2{font-size:34px;line-height:1.2;margin:56px 0 20px}
 .apay{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:55px;border:0;border-radius:16px;background:#000;color:#fff;font:500 30px -apple-system,"SF Pro Display",Inter,sans-serif;margin-bottom:20px}
 #payment-element{display:block;min-height:0;border:0;padding:0;text-align:left;color:inherit;font-size:inherit}
 .ck label{font-size:17px;font-weight:400;margin:0 0 6px;color:var(--fg)}
-.ck .fld{position:relative;margin-bottom:16px}.ck .fld input{height:46px;border-radius:14px;border:1px solid #e1e7ec;background:#fff;box-shadow:0 1px 2px #18242b0f;padding:0 14px;font:17px Inter,sans-serif;color:var(--fg)}.ck .fld input::placeholder{color:#6b7c8c}
+.ck .fld{position:relative;margin-bottom:16px}.ck .fld input{height:46px;border-radius:14px;border:1px solid #e1e7ec;background:#fff;box-shadow:0 1px 2px #18242b0f;padding:0 14px;font:17px Inter,sans-serif;color:var(--fg)}.ck .fld input::placeholder{color:#6b7c8c}.ck .fld .sx{height:46px;border-radius:14px;border:1px solid #e1e7ec;background:#fff;box-shadow:0 1px 2px #18242b0f;padding:0 14px;display:flex;flex-direction:column;justify-content:center}.ck .fld .sx.StripeElement--focus{outline:2px solid #3f9308}.ck .fld .sx.StripeElement--invalid{border-color:var(--err)}.ck #payerr{color:var(--err);font-size:14px;text-align:center;margin:8px 0 0}
 .ck .fld .bi{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;gap:3px}.ck .fld .bi img{height:22px;width:auto;border-radius:3px}
 .ck .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ck .pay{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;width:100%;border:0;border-radius:999px;background:#3f9308;color:#fff;font-size:20px;font-weight:600;position:static;margin-top:4px}
 .ck .pm{margin-top:16px}
 .ck .fine{text-align:left;font-size:15px;line-height:1.5;margin:16px 0}
 .ck .psf2{display:flex;width:fit-content;margin:16px auto 4px;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:500}
-</style></head>
+</style><script src="https://js.stripe.com/v3/"></script></head>
 <body>
 <header class="top"><div class="pc"><img class="logo" src="images/custody-coach-logo.webp" alt="Custody Coach"><div class="tw"><small class="brand">Discount is reserved for:</small><span class="dg" id="hd">10:00</span><button class="pbtn" data-go>GET MY PLAN</button></div></div></header>
 <main class="pc">
@@ -245,15 +245,34 @@ function coEmail(){const p=sel(),b=priceFor(p,0),t=priceFor(p,D.disc),u=n=>n.toF
 <div class="tt"><span>Total</span><span>${u(t)}</span></div><div class="sv">You just saved ${u(sv)} (${pc}% off)</div>
 <div id="payment-element"><!-- Stripe Payment Element mounts here; static placeholder fields below -->
 <button type="button" class="apay" aria-label="Apple Pay"><svg width="24" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>Pay</span></button>
-<div class="fld"><label for="cn">Card number</label><input id="cn" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" style="padding-right:150px"><span class="bi" style="top:calc(50% + 12px)"><img src="images/payment-visa.svg" alt=""><img src="images/payment-mastercard.svg" alt=""><img src="images/payment-amex.svg" alt=""><img src="images/payment-jcb.svg" alt=""></span></div>
-<div class="two"><div class="fld"><label for="ex">Expiration date</label><input id="ex" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY"></div><div class="fld"><label for="cv">Security code</label><input id="cv" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC"><span class="bi" style="top:calc(50% + 12px)"><svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="#6b7c8c" stroke-width="1.6"><path d="M3 13V6a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v2M3 8h22"/><text x="12" y="21" font-family="Inter" font-size="9" font-weight="600" fill="#6b7c8c" stroke="none">123</text></svg></span></div></div></div>
-<button class="pay" id="pay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> PAY</button>
+<div class="fld"><label for="cn">Card number</label><div id="cn" class="sx" style="padding-right:150px"></div><span class="bi" style="top:calc(50% + 12px)"><img src="images/payment-visa.svg" alt=""><img src="images/payment-mastercard.svg" alt=""><img src="images/payment-amex.svg" alt=""><img src="images/payment-jcb.svg" alt=""></span></div>
+<div class="two"><div class="fld"><label for="ex">Expiration date</label><div id="ex" class="sx"></div></div><div class="fld"><label for="cv">Security code</label><div id="cv" class="sx"></div><span class="bi" style="top:calc(50% + 12px)"><svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="#6b7c8c" stroke-width="1.6"><path d="M3 13V6a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v2M3 8h22"/><text x="12" y="21" font-family="Inter" font-size="9" font-weight="600" fill="#6b7c8c" stroke="none">123</text></svg></span></div></div></div>
+<button class="pay" id="pay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> PAY</button><p id="payerr" role="alert"></p>
 <div class="pm"><img src="images/payment-applepay.svg" alt="applepay"><img src="images/payment-visa.svg" alt="visa"><img src="images/payment-mastercard.svg" alt="mastercard"><img src="images/payment-maestro.svg" alt="maestro"><img src="images/payment-discover.svg" alt="discover"><img src="images/payment-amex.svg" alt="amex"><img src="images/payment-mada.svg" alt="mada"><img src="images/payment-jcb.svg" alt="jcb"></div>
 <p class="fine">By clicking PAY, you authorise Custody Coach to charge your card and agree to the <a href="terms.html">Terms</a> and <a href="subscription.html">Subscription Policy</a>. <a href="privacy.html">Privacy Policy</a>.</p><hr>
 <div class="psf2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3f9308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Pay Safe &amp; Secure with Stripe</div></div>`;
  tick();$('#cx').classList.add('ring');$('#pay').onclick=()=>{
   track('checkout_continue',{planId:D.sel});
-  /* TODO: Stripe confirm here. On success: fire Purchase event */
-}}
+  pay();
+};mountCard()}
+/* Card boxes are Stripe's fields inside our design. The app sets the price */
+const stripe=window.Stripe&&Stripe('pk_test_51UqSjWGUrwEmZkjtepxzvPTag0S2OKGg2oBs0hxEQcpqfXbaBjKdqqbYwgL4D0Kx5GZNmFOKlUNF6yHSe0bQAH8000Cou5bisc');
+let card,intent={};
+function mountCard(){if(!stripe)return;
+ const els=stripe.elements({fonts:[{cssSrc:'https://fonts.googleapis.com/css2?family=Inter&display=swap'}]});
+ const style={base:{fontFamily:'Inter, sans-serif',fontSize:'17px',color:'#18242b','::placeholder':{color:'#6b7c8c'}}};
+ card=els.create('cardNumber',{style,placeholder:'1234 1234 1234 1234',disableLink:true});card.mount('#cn');
+ els.create('cardExpiry',{style,placeholder:'MM / YY'}).mount('#ex');
+ els.create('cardCvc',{style,placeholder:'CVC'}).mount('#cv')}
+async function pay(){const btn=$('#pay'),err=$('#payerr');err.textContent='';
+ if(!stripe){err.textContent='Payment could not load. Please refresh the page.';return}
+ btn.disabled=true;
+ try{const lead=sessionStorage.getItem('custodycoach:lead')||'',key=[D.sel,D.disc,lead].join();
+  if(intent.key!==key){const r=await fetch('https://custody-coach.pages.dev/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:D.sel,discount:D.disc,lead})});
+   const d=await r.json();if(!d.clientSecret)throw new Error(d.error);intent={key,secret:d.clientSecret}}
+  const{error}=await stripe.confirmCardPayment(intent.secret,{payment_method:{card}});
+  if(error){err.textContent=error.message;btn.disabled=false;return}
+  intent={};track('purchase',{planId:D.sel});btn.textContent='PAID';alert('Payment received. Thank you.')}
+ catch(e){btn.disabled=false;err.textContent=e.message==='no lead'?'Please take the quiz first so we have your email.':'Payment could not start. Please try again.'}
 paint();tick();
 </script></body></html>

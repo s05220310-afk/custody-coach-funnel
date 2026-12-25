@@ -273,6 +273,6 @@ async function pay(){const btn=$('#pay'),err=$('#payerr');err.textContent='';
   const{error}=await stripe.confirmCardPayment(intent.secret,{payment_method:{card}});
   if(error){err.textContent=error.message;btn.disabled=false;return}
   intent={};track('purchase',{planId:D.sel});btn.textContent='PAID';alert('Payment received. Thank you.')}
- catch(e){btn.disabled=false;err.textContent=e.message==='no lead'?'Please take the quiz first so we have your email.':'Payment could not start. Please try again.'}
+ catch(e){btn.disabled=false;err.textContent=e.message==='no lead'?'Please take the quiz first so we have your email.':'Payment could not start. Please try again.'}}
 paint();tick();
 </script></body></html>

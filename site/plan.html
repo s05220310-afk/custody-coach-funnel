@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Custody Coach Plan</title>
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#e9eff2;--fg:#18242b;--card:#fff;--body:#3a5a73;--muted:#6d94b2;--border:#cbd5dc;--green:#4f9e05;--err:#b42335;--track:#cbd5dc;--r:16px;--rl:24px;--div:#d8e0e5}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);font-size:17px;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.pc{max-width:560px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--border);min-height:76px}
+.top .pc{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.logo{height:28px}.tw{display:flex;align-items:center;gap:12px}.tw small{font-size:13px;color:var(--body);max-width:90px;line-height:1.2}
+.dg{font-size:36px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums;line-height:1}
+.pbtn{height:44px;border:0;border-radius:999px;padding:0 20px;background:var(--green);color:#fff;font-weight:600;font-size:16px}
+h1,h2{text-align:center;font-weight:700;line-height:1.2;font-size:36px;margin:40px 0 16px}
+em{font-style:normal;background:linear-gradient(90deg,#1f5b1a,#4f9e05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.cc{background:#fff;border-radius:var(--rl);overflow:hidden;padding-bottom:12px}
+.ci{position:relative;aspect-ratio:340/390;background:linear-gradient(160deg,#c7e0ef,#edf4f8)}.ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ci::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#18242bbd,transparent)}.cc.g .ci::after{background:linear-gradient(to top,#4f9e05d9,transparent)}
+.ci b{position:absolute;z-index:1;left:12px;bottom:10px;color:#fff;font-size:28px;font-weight:600}
+.m{padding:10px 12px 0;font-size:14px}.m span{color:var(--body);display:block}.m strong{font-size:16px}
+.sg{display:flex;gap:3px;margin-top:4px}.sg i{flex:1;height:5px;border-radius:3px;background:var(--track)}
+.sl{height:5px;border-radius:3px;background:var(--track);position:relative;margin-top:8px}.sl u{position:absolute;top:-4px;width:13px;height:13px;border-radius:50%;background:var(--fg);margin-left:-6px}
+.promo{background:#d9eac0;border-radius:32px;overflow:hidden;margin:16px 0}
+.promo .t{padding:16px 20px;font-size:24px;font-weight:700}
+.promo .b{border-top:2px dotted #b9d68f;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative}
+.code{background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.clk{display:flex;gap:6px}.clk span{background:#e6f1d5;border-radius:10px;padding:4px 8px;font-size:34px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.1}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.tile{background:#fff;border-radius:var(--r);padding:12px;display:flex;gap:10px;align-items:center;font-size:14px}.tile i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;flex:none}.tile span{color:var(--body);display:block;font-size:13px}
+.plan{position:relative;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-top:14px;cursor:pointer}
+.plan.sel{box-shadow:0 0 0 2px var(--green),0 4px 14px #18242b12;border-color:transparent}
+.plan .rd{width:22px;height:22px;border:2px solid #d4dee5;border-radius:50%;flex:none}.plan.sel .rd{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 4px #fff}
+.plan .nm{flex:1;font-weight:700}.plan .nm small{display:block;font-weight:400;color:var(--body);font-size:14px}
+.pb{background:#eef2f5;border-radius:12px;padding:8px 12px;text-align:right}.pb s{display:block;font-size:14px;color:var(--muted)}.pb b{font-size:24px}
+.pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#d5e0e7;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700}
+.cta{position:relative;margin-top:20px}.cta::before{content:"";position:absolute;inset:-6px;border-radius:20px;background:#dce9d2;animation:hp 2.4s ease-in-out infinite}
+@keyframes hp{0%,100%{transform:scale(.98);opacity:.6}50%{transform:scale(1.025);opacity:1}}
+.big{position:relative;height:56px;width:100%;border:0;border-radius:var(--r);background:var(--green);color:#fff;font-weight:600;font-size:16px}
+.pm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}.pm span{background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;color:var(--body)}
+.fine{font-size:12px;color:var(--body);text-align:center;margin-top:12px}.fine a,.foot a{color:inherit}
+.chk{list-style:none;padding:0;display:grid;gap:12px}.chk li{background:#fff;border-radius:var(--r);padding:14px 16px;font-weight:500}.chk li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+.pill{display:block;width:fit-content;margin:0 auto 16px;background:#6e8fa9;color:#fff;border-radius:999px;padding:4px 16px;font-size:14px;font-weight:500}
+.pubs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pubs img{max-width:80%;max-height:52px;object-fit:contain}.pm img{width:54px;height:34px}.pubs div{background:#fff;border-radius:var(--r);height:68px;display:grid;place-items:center;font:600 18px Georgia,serif;color:var(--body)}
+.fq{background:#fff;border-radius:var(--rl);margin-top:12px;overflow:hidden}
+.fq>button{width:100%;text-align:left;background:none;border:0;padding:18px 20px;font-size:20px;font-weight:500;line-height:1.3;display:flex;justify-content:space-between;gap:12px;color:var(--fg)}
+.fq>button span{transition:transform .2s}.fq.open>button span{transform:rotate(180deg)}
+.fa{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .22s ease,visibility .22s}.fq.open .fa{grid-template-rows:1fr;visibility:visible}
+.fa>div{overflow:hidden;min-height:0}.fa p{padding:0 20px 18px;color:var(--body)}
+.rv{display:flex;gap:14px;background:#fff;border-radius:var(--rl);padding:16px;margin-top:12px}
+.rv i{width:80px;height:110px;border-radius:var(--r);background:linear-gradient(160deg,#d5e0e8,#e9eff2);flex:none;overflow:hidden;display:block}.rv img{width:100%;height:100%;object-fit:cover}
+.rv b{display:block}.rv small{color:var(--body)}.rv .st{color:#1fae6b;letter-spacing:2px}.rv h4{font-size:17px;margin:4px 0}.rv p{font-size:15px;color:var(--body)}
+.gu{background:#fff;border-radius:var(--rl);padding:20px;margin-top:48px}.gu h3{font-size:20px;margin-bottom:8px}.gu p{color:var(--body);font-size:15px}
+.foot{font-size:12px;color:var(--body);text-align:center;margin:32px 0 140px}.foot a{margin:0 6px}
+.mob{display:none;position:fixed;inset-inline:0;bottom:0;z-index:10;background:#e9eff2f2;backdrop-filter:blur(8px);padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+.mob .row{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}.mob .big{height:48px}
+@media(max-width:640px){.mob{display:block}h1,h2{font-size:30px}}
+@media(max-width:479px){.tw small,.brand{display:none}}
+@media(max-width:359px){h1,h2{font-size:24px}.dg{font-size:30px}.pc{padding:0 12px}}
+.ov{position:fixed;inset:0;z-index:50;background:#8c9094d9;display:none;place-items:center;padding:20px;animation:en .18s ease-out}.ov.show{display:grid}
+@keyframes en{from{opacity:0}to{opacity:1}}
+.ex{background:var(--bg);border-radius:32px;padding:24px;max-width:420px;width:92%;text-align:center;max-height:94vh;overflow:auto}
+.ex h3{font-size:30px;line-height:1.15;margin-bottom:12px}.ex p{color:var(--body);font-size:15px}
+.dis{display:inline-block;background:#f96161;color:#fff;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600;margin:14px 0}
+.bars{display:flex;gap:16px;align-items:flex-end;justify-content:center;height:130px;margin-bottom:12px}.bars div{width:42%;border-radius:12px 12px 0 0;color:#fff;font-size:13px;font-weight:600;padding:8px;display:flex;align-items:flex-start;justify-content:center}
+.okb{background:#fff;border-radius:var(--r);padding:10px;font-size:14px;margin-bottom:16px;color:var(--green);font-weight:600}
+.co{position:fixed;inset:0;z-index:60;background:#fff;overflow-y:auto;display:none;animation:en .18s ease-out}.co.show{display:block}
+.cl{max-width:420px;margin:0 auto;padding:24px 20px 40px}
+.ctop{display:flex;justify-content:space-between;align-items:center}.ctop button{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);font-size:18px}
+.cl h2{font-size:28px;text-align:left;margin:24px 0 16px}
+.res{background:#b4233524;color:var(--err);border-radius:12px;padding:8px 16px;font-weight:600;text-align:center}
+.sum{background:#f7f9fa;border-radius:var(--rl);padding:16px;margin-top:16px;font-size:15px}.sum div{display:flex;justify-content:space-between;margin-bottom:8px}.sum .tot{border-top:1px solid var(--div);padding-top:12px;margin:12px 0 0;font-size:22px;font-weight:700}
+.cl label{display:block;font-weight:600;font-size:14px;margin:20px 0 6px}.cl input{width:100%;height:52px;border:1px solid var(--border);border-radius:12px;padding:0 14px;font:17px Inter,sans-serif}
+#payment-element{min-height:140px;border:1px dashed var(--border);border-radius:12px;padding:16px;color:var(--muted);font-size:14px;display:grid;place-items:center;text-align:center}
+.cl .fine{margin-top:14px}
+.upl{list-style:none;padding:0;text-align:left;margin:16px 0}.upl li{padding:6px 0}.upl li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+.lnk{background:none;border:0;color:var(--body);text-decoration:underline;margin-top:14px;font-size:15px}
+
+/* ---- match original sales page ---- */
+.top{border-bottom:0;box-shadow:0 1px 0 #e3eaee}
+.top .pc{max-width:1000px}
+.tw small{font-size:20px;font-weight:600;color:var(--fg);max-width:none;line-height:1.2;white-space:nowrap}
+.tw{gap:16px}
+@media(max-width:899px){.tw small{font-size:13px;font-weight:400;color:var(--body);max-width:90px;white-space:normal}}
+.cmp{gap:16px}
+.cc{padding-bottom:22px}
+.ci b{left:0;right:0;bottom:14px;text-align:center;font-size:28px;font-weight:500}
+.m{padding:14px 14px 0}.m span{color:var(--fg);font-weight:600;font-size:16px}.m strong{display:block;margin-top:2px;font-size:16px;font-weight:400;color:var(--body)}
+.sg{margin-top:8px}.sg i{height:6px}
+.sl{height:6px;margin-top:12px}.sl i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}.sl u{width:14px;height:14px;top:-4px;margin-left:-7px}
+h1.qh{font-size:28px;line-height:35px;margin:28px 0 16px}
+.tiles{gap:12px;margin-bottom:12px}
+.tile{padding:14px 12px;gap:12px;border-radius:16px}.tile i{width:44px;height:44px;border-radius:12px}.tile span{font-size:14px}.tile b{font-size:15px;font-weight:500;white-space:nowrap}
+.plan{display:block;padding:0;overflow:hidden;border:2px solid transparent;border-radius:24px;margin-top:12px;background:#fff;box-shadow:0 1px 3px #18242b12}
+.plan.sel{border-color:var(--green);box-shadow:none}
+.pop{position:static;transform:none;display:block;width:auto;background:var(--green);color:#fff;border-radius:0;padding:4px 0;text-align:center;font-size:14px;font-weight:500}
+.pin{display:flex;align-items:center;gap:16px;padding:16px 16px 16px 20px}
+.plan .rd{width:26px;height:26px;border-color:#d1dbe2}.plan.sel .rd{box-shadow:inset 0 0 0 5px #fff}
+.plan .nm{font-size:24px;font-weight:500;line-height:1.2;letter-spacing:.2px}.plan .nm small{font-size:16px;margin-top:6px;color:var(--body)}.plan .nm small s{color:var(--fg)}
+.pb{min-width:96px;text-align:center;padding:8px 10px;border-radius:16px;background:#eef2f5}
+.pb .od{display:block;color:#c62828;font-size:13px;line-height:1.2}
+.pv{display:flex;justify-content:center;align-items:flex-start;line-height:1}.pv b{font-size:40px;font-weight:500}.pv sup{font-size:16px;font-weight:500;margin-top:5px}
+.pd{display:block;font-size:13px;color:var(--body);line-height:1.3;margin-top:2px}
+@media(max-width:420px){.plan .nm{font-size:19px}.pb{min-width:84px}.pv b{font-size:34px}}
+.fine.dsc{text-align:left;font-size:14px;line-height:1.45;margin-top:12px}
+.psf{display:flex;width:fit-content;margin:20px auto 0;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 20px;font-size:14px;font-weight:500}
+.pm{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:16px}.pm img{width:100%;height:34px;object-fit:contain}
+h2{font-size:34px;line-height:1.2;margin:56px 0 20px}
+.chk{gap:22px}.chk li{position:relative;background:none;border-radius:0;padding:0 0 0 40px;font-size:18px;font-weight:400;line-height:28px;min-height:28px}
+.chk li::before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;margin:0;border-radius:50%;background:#3f9308 url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%273.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012.5l4.5%204.5L19%207.5%27/%3E%3C/svg%3E") center/14px no-repeat;color:transparent}
+.pill{display:flex;align-items:center;gap:10px;font-size:17px;padding:8px 20px;margin-bottom:20px}
+.pubs{gap:12px}.pubs div{height:94px;border-radius:24px}.pubs img{max-width:82%;max-height:64px}
+.hic{display:grid;place-items:center;width:92px;height:92px;margin:56px auto 0;background:#fff;border-radius:24px}.hic+h2{margin-top:20px}
+.fq{border-radius:24px;margin-top:12px}
+.fq>button{padding:18px 20px 18px 24px;font-size:20px;font-weight:600;align-items:center}
+.fq>button .cv{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eef2f5;flex:none}
+.sub2{text-align:center;font-size:18px;color:var(--body);margin:-8px 0 12px}
+.dsl{text-align:center;font-size:13px;line-height:1.6;color:var(--body);margin:0 0 28px}
+.rv{background:none;border-radius:0;padding:24px 0;margin:0;gap:14px;border-top:1px solid #d0dae1}.rv:first-child{border-top:0;padding-top:0}
+.rv h4{font-size:18px;font-weight:600;line-height:1.3;margin:0 0 6px}.rv p{font-size:17px;line-height:1.45;color:var(--body)}
+.rb{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.rb .st{background:#fff;border-radius:999px;padding:7px 12px;color:#f2511f;font-size:17px;letter-spacing:1px;line-height:1}
+.rb b{display:inline;font-size:15px;font-weight:600}.rb small{font-size:15px;color:var(--body)}
+.gu{background:#fff;border-radius:32px;padding:24px;margin-top:48px;text-align:center}
+.gu svg{color:#3f9308;display:block;margin:8px auto 0}.gu h3{font-size:34px;font-weight:600;line-height:1.2;margin:16px 0 20px}
+.gu p{background:#eef2f5;border-radius:16px;padding:20px 24px;text-align:left;font-size:17px;line-height:1.65;color:var(--body)}
+.foot{font-size:14px;line-height:1.45;margin:40px 0 140px}.foot .lk{font-size:15px;margin-bottom:24px}.foot .lk a{text-decoration:none;margin:0 8px;white-space:nowrap}
+.foot p a{text-decoration:underline;margin:0}
+.ex{padding:24px;border-radius:32px}.ex h3{font-size:30px;line-height:1.2}.ex>p{font-size:17px;line-height:1.5;margin-bottom:16px}.ex>p b{font-weight:500;color:var(--fg)}
+.xc{background:#fff;border-radius:24px;overflow:hidden}.xc svg{display:block}.xc text{font:500 14px Inter,sans-serif;fill:var(--body)}.xc .w{fill:#fff;font-size:13px}
+.inf{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border-radius:16px;padding:16px;margin:12px 0 16px;font-size:17px;line-height:1.45;color:var(--fg)}
+.inf i{flex:none;width:28px;height:28px;border-radius:8px;background:#3f9308;color:#fff;display:grid;place-items:center;font:700 16px Inter,sans-serif;font-style:normal}
+.ex .big.f{outline:3px solid #3f9308;outline-offset:3px}
+
+/* ---- checkout (match original) ---- */
+.cl{padding:20px 20px 40px}
+.ctop{justify-content:flex-start}.ctop button{width:44px;height:44px;background:var(--bg);display:grid;place-items:center;color:var(--fg)}
+.ctop button.ring{outline:3px solid #3f9308;outline-offset:3px}
+.clogo{display:block;height:26px;margin:14px auto 0}
+.res{display:flex;align-items:center;justify-content:center;gap:8px;background:#f1dde0;color:#b4233f;border-radius:999px;padding:12px 12px;font-size:15.5px;font-weight:600;margin-top:18px;white-space:nowrap}
+.cl h2.jn{font-size:28px;line-height:1.22;text-align:left;margin:28px 0 20px}
+.cl h2.jn em{background:none;-webkit-text-fill-color:initial;color:#3f9308}
+.ck{background:#f5f7f9;border-radius:32px;padding:16px}
+.ck .r{display:flex;justify-content:space-between;gap:12px;font-size:17px;color:var(--body);margin:0 4px 14px}.ck .r.red{color:#b4233f}
+.ck .pr{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:999px;padding:10px 14px;font-size:17px;color:var(--body);margin:0 0 16px}.ck .pr b{display:flex;align-items:center;gap:8px;color:var(--fg);font-weight:600}
+.ck hr{border:0;border-top:1px solid #d8e0e5;margin:0 4px 16px}
+.ck .tt{display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin:0 4px}
+.ck .sv{text-align:right;color:#b4233f;font-weight:600;font-size:16px;margin:6px 4px 16px}
+.apay{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:55px;border:0;border-radius:16px;background:#000;color:#fff;font:500 30px -apple-system,"SF Pro Display",Inter,sans-serif;margin-bottom:20px}
+#payment-element{display:block;min-height:0;border:0;padding:0;text-align:left;color:inherit;font-size:inherit}
+.ck label{font-size:17px;font-weight:400;margin:0 0 6px;color:var(--fg)}
+.ck .fld{position:relative;margin-bottom:16px}.ck .fld input{height:46px;border-radius:14px;border:1px solid #e1e7ec;background:#fff;box-shadow:0 1px 2px #18242b0f;padding:0 14px;font:17px Inter,sans-serif;color:var(--fg)}.ck .fld input::placeholder{color:#6b7c8c}
+.ck .fld .bi{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;gap:3px}.ck .fld .bi img{height:22px;width:auto;border-radius:3px}
+.ck .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ck .pay{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;width:100%;border:0;border-radius:999px;background:#3f9308;color:#fff;font-size:20px;font-weight:600;position:static;margin-top:4px}
+.ck .pm{margin-top:16px}
+.ck .fine{text-align:left;font-size:15px;line-height:1.5;margin:16px 0}
+.ck .psf2{display:flex;width:fit-content;margin:16px auto 4px;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:500}
+</style></head>
+<body>
+<header class="top"><div class="pc"><img class="logo" src="images/custody-coach-logo.webp" alt="Custody Coach"><div class="tw"><small class="brand">Discount is reserved for:</small><span class="dg" id="hd">10:00</span><button class="pbtn" data-go>GET MY PLAN</button></div></div></header>
+<main class="pc">
+<div class="cmp" id="cmp"></div>
+<div id="b1"></div>
+<h2>Our goals</h2>
+<ul class="chk"><li>Feel calmer and more in control</li><li>Know your next step with confidence</li><li>Make your evidence easy to follow</li><li>Stop second-guessing every reply</li><li>Face your hearing better prepared</li><li>Strengthen your bond with your kids</li></ul>
+<h2>Our program is based on methodology</h2><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>As featured in</span>
+<div class="pubs"><div><img src="images/publication-forbes.svg" alt="Forbes"></div><div><img src="images/publication-huffpost.svg" alt="HuffPost"></div><div><img src="images/publication-psychology-today.png" alt="Psychology Today"></div><div><img src="images/publication-fatherly.svg" alt="Fatherly"></div><div><img src="images/publication-parents.svg" alt="Parents"></div><div><img src="images/publication-business-insider.svg" alt="Business Insider"></div></div>
+<div class="hic"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#18242b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></div><h2>People often ask</h2><div id="faq"></div>
+<div class="hic"><svg width="48" height="48" viewBox="0 0 24 24"><path fill="#e53935" d="M12 21s-7.8-4.8-9.9-9.6C.6 8 2.5 3.8 6.5 3.8c2 0 3.7 1 5.5 3.1 1.8-2.1 3.5-3.1 5.5-3.1 4 0 5.9 4.2 4.4 7.6C19.800 16.200 12 21 12 21z"/></svg></div><h2>Users love our plans</h2><p class="sub2">Here's what people are saying about Custody Coach</p><p class="dsl">Illustrative testimonials; customer claims have not been verified. Images are generated for privacy purposes.</p><div id="rv"></div>
+<div id="b2"></div>
+<div class="gu"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><h3>30-day money-back guarantee</h3><p>Our plan is backed by a money-back guarantee. If Custody Coach isn't helping you build a clearer record, reach out within 30 days of purchase and we'll refund your subscription in full. We can't promise how a case ends. The guarantee covers your subscription.</p></div>
+<footer class="foot"><div class="lk"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="subscription.html">Subscription Policy</a><a href="cookies.html">Cookie Policy</a></div><p>Custody Coach is not a law firm and does not provide legal advice. Custody Coach provides software tools for evidence organization, documentation, timeline creation, and attorney preparation. Court outcomes, admissibility, and legal strategy depend on your jurisdiction, facts, attorney, and court. Not legal advice.</p><p style="margin-top:24px">© 2026 Custody Coach. All rights reserved.<br><a href="mailto:help@antialienate.com">help@antialienate.com</a></p></footer>
+</main>
+<div class="mob"><div class="row"><span id="mn"></span><span id="mp"></span></div><button class="big" data-go>GET MY PLAN</button></div>
+
+<div class="ov" id="exit"><div class="ex"><h3>An additional discount for you</h3><p>Your <b>Custody Coach Plan</b> is designed in collaboration with <b>family law professionals</b> and grounded in published research</p>
+<div class="xc"><svg viewBox="0 0 500 220" width="100%" role="img" aria-label="Overwhelm level falls from today to the first month with Custody Coach"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0525a"/><stop offset="1" stop-color="#f9c9cd" stop-opacity=".45"/></linearGradient><linearGradient id="gg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9308"/><stop offset="1" stop-color="#cfe6b0" stop-opacity=".5"/></linearGradient><linearGradient id="ag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ee6a3c"/><stop offset="1" stop-color="#3f9308"/></linearGradient></defs><g stroke="#d3dce3" stroke-dasharray="4 4"><path d="M113 79H384M113 125H384M113 170H384"/></g><rect x="140" y="82" width="68" height="88" fill="url(#rg)"/><rect x="300" y="144" width="66" height="26" fill="url(#gg2)"/><rect x="175" y="20" width="152" height="27" rx="13.500" fill="#6e8fa9"/><text class="w" x="251" y="38" text-anchor="middle">⚡Overwhelm level</text><rect x="109" y="56" width="129" height="24" rx="12" fill="#f05a5a"/><text class="w" x="173.500" y="72" text-anchor="middle">Without program</text><rect x="266" y="117" width="131" height="24" rx="12" fill="#3f9308"/><text class="w" x="331.500" y="133" text-anchor="middle">with Custody Coach</text><path d="M207 82C255 82 250 152 290 152" fill="none" stroke="url(#ag)" stroke-width="3"/><path d="M288 145l12 7-12 7z" fill="#3f9308"/><text x="174" y="199" text-anchor="middle">Today</text><text x="334" y="199" text-anchor="middle">1st month</text></svg></div>
+<div class="inf"><i>i</i><span>We want you to feel prepared, so we are offering an additional discount on your Custody Coach Plan.</span></div><button class="big f" id="claim" style="position:static">GOT IT</button></div></div>
+
+<div class="co" id="co"><div class="cl" id="cstep"></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+/* EVENTS: replace with your new pixel structure */
+function track(n,p={}){(window.dataLayer=window.dataLayer||[]).push({event:n,...p});console.log('[event]',n,p)}
+const P=[{id:'w1',name:'1-WEEK PLAN',orig:13.86,days:7,pop:0,lab:'First week',rb:'$39.99 every 4 weeks'},{id:'w4',name:'4-WEEK PLAN',orig:39.99,days:28,pop:1,lab:'First 4 weeks',rb:'$39.99 every 4 weeks'},{id:'w12',name:'12-WEEK PLAN',orig:79.99,days:84,pop:0,lab:'First 12 weeks',rb:'$79.99 every 12 weeks'}];
+const D={sel:'w4',disc:0},f=n=>'$'+n.toFixed(2);
+const priceFor=(p,d)=>Math.floor(Math.round(p.orig*100)*(d?.4:.5))/100;
+const daily=(p,d)=>Math.floor(Math.round(priceFor(p,d)*100)/p.days)/100;
+const g=localStorage.getItem('custodycoach_remembered_parent')||'father';
+const nm=(localStorage.getItem('custodycoach_remembered_name')||'Alex').toUpperCase();
+let goal='Organising my evidence';try{const s=JSON.parse(sessionStorage.getItem('custodycoach:survey')||'{}'),i=(s.a||{}).improve;if(i&&i.length){const m={evidence:'Organising my evidence',calm:'Staying calm with hostile messages',court:'Preparing for court',understanding:"Understanding my child's behaviour",reconnect:'Reconnecting with my child',steadiness:'Emotional steadiness',lawyer:'Working with my lawyer',costs:'Reducing legal costs',time:'Making our time together count'};goal=m[i[0]]||goal}}catch(e){}
+const img=s=>`<img src="${s}" alt="" onerror="this.style.display='none'">`;
+/* Profile values are hardcoded to the High stress case (scoring logic not in spec) */
+$('#cmp').innerHTML=`<div class="cc"><div class="ci">${img(`images/now-${g}.webp`)}<b>Now</b></div><div class="m"><span>Case record</span><strong>Partly organised</strong></div><div class="m"><span>Emotional stability</span><strong>Moderate</strong><div class="sg"><i style="background:#f4570f"></i><i style="background:#f4570f"></i><i></i></div></div><div class="m"><span>Court readiness</span><strong>Moderate</strong><div class="sl"><i style="width:45%;background:#f4570f"></i><u style="left:45%;background:#f4570f"></u></div></div></div><div class="cc g"><div class="ci">${img(`images/goal-${g}-outdoors.webp`)}<b>Your Goal</b></div><div class="m"><span>Case record</span><strong>Court-ready</strong></div><div class="m"><span>Emotional stability</span><strong>Steady</strong><div class="sg"><i style="background:#43a047"></i><i style="background:#43a047"></i><i style="background:#43a047"></i></div></div><div class="m"><span>Court readiness</span><strong>Prepared</strong><div class="sl"><i style="width:85%;background:#43a047"></i><u style="left:85%;background:#43a047"></u></div></div></div>`;
+function block(id){return `<div id="${id}"><h1 class="qh">Your <em>Custody Coach Plan</em> is ready!</h1>
+<div class="tiles"><div class="tile"><i style="background:#fde4ea"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e0436b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M12 5a3 3 0 0 0-5.6-1.4A3 3 0 0 0 4.5 9a3.5 3.5 0 0 0-.5 6 3 3 0 0 0 4.5 3.2A3 3 0 0 0 12 19"/><path d="M12 5a3 3 0 0 1 5.6-1.4A3 3 0 0 1 19.5 9a3.5 3.5 0 0 1 .5 6 3 3 0 0 1-4.5 3.2A3 3 0 0 1 12 19"/><path d="M8.5 11.5A2.5 2.5 0 0 0 11 9M15.5 11.5A2.5 2.5 0 0 1 13 9"/></svg></i><div><span>Survival response</span><b>Steady Strain</b></div></div><div class="tile"><i style="background:#fdebd6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="#f07a1a"/></svg></i><div><span>Goal</span><b>${goal}</b></div></div></div>
+<div class="plans">${P.map(p=>`<article class="plan" data-id="${p.id}">${p.pop?'<span class="pop">★ Most popular</span>':''}<div class="pin"><span class="rd"></span><div class="nm">${p.name}<small><s></s> <span class="np"></span></small></div><div class="pb"><s class="od"></s><div class="pv"><sup>$</sup><b></b><sup class="ce"></sup></div><span class="pd">/per day</span></div></div></article>`).join('')}</div>
+<div class="cta"><button class="big" data-co>GET MY PLAN</button></div>
+<p class="fine dsc"></p>
+<div class="psf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3f9308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Pay Safe &amp; Secure</div>
+<div class="pm"><img src="images/payment-applepay.svg" alt="applepay"><img src="images/payment-visa.svg" alt="visa"><img src="images/payment-mastercard.svg" alt="mastercard"><img src="images/payment-maestro.svg" alt="maestro"><img src="images/payment-discover.svg" alt="discover"><img src="images/payment-amex.svg" alt="amex"><img src="images/payment-mada.svg" alt="mada"><img src="images/payment-jcb.svg" alt="jcb"></div></div>`}
+$('#b1').outerHTML=block('plan-first');$('#b2').outerHTML=block('plan-second');
+const sel=()=>P.find(p=>p.id===D.sel);
+function paint(){$$('.plan').forEach(e=>{const p=P.find(x=>x.id===e.dataset.id);e.classList.toggle('sel',p.id===D.sel);const dd=daily(p,D.disc).toFixed(2).split('.'),od=(Math.floor(Math.round(p.orig*100)/p.days)/100);e.querySelector('.nm s').textContent=f(p.orig);e.querySelector('.np').textContent=f(priceFor(p,D.disc));e.querySelector('.od').textContent=f(od);e.querySelector('.pv b').textContent=dd[0];e.querySelector('.ce').textContent=dd[1]});
+ const p=sel(),pr=priceFor(p,D.disc);
+ $$('.dsc').forEach(e=>e.innerHTML=`By clicking "GET MY PLAN", you agree to automatic subscription renewal. ${p.lab} ${p.id==='w1'?'is':'are'} ${f(pr)}, then ${p.rb}. Cancel in your Custody Coach dashboard or email: help@antialienate.com. See <a href="subscription.html">Subscription Policy</a> for details.`);
+ $('#mn').textContent=p.name;$('#mp').textContent=f(pr)}
+document.addEventListener('click',e=>{const pl=e.target.closest('.plan');if(pl){D.sel=pl.dataset.id;paint()}
+ if(e.target.closest('[data-go]'))$('#plan-first').scrollIntoView({behavior:'smooth'});
+ if(e.target.closest('[data-co]'))openCo()});
+/* Countdown: 10 minutes, persisted, survives tab changes */
+let end=+localStorage.getItem('aa_ends')||0;if(end<Date.now()-1){end=Date.now()+6e5;localStorage.setItem('aa_ends',end)}
+const left=()=>Math.max(0,Math.round((end-Date.now())/1000)),pad=n=>String(n).padStart(2,'0');
+function tick(){const l=left(),m=pad(Math.floor(l/60)),s=pad(l%60);$('#hd').textContent=m+':'+s;$$('.mm').forEach(e=>e.textContent=m);$$('.ss').forEach(e=>e.textContent=s);const r=$('#rt');if(r)r.textContent='Your discount is reserved for '+m+':'+s+' min'}
+setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
+/* FAQ */
+const FQ=[["What if my child's refusal isn't alienation?","That's possible, and the plan doesn't assume it. Children pull back after separation for many reasons, sometimes good ones. Your plan starts from what you can document: dates, messages and what your child says in their own words. The pattern shows itself over time, and that serves you whatever it turns out to be."],["What if I can't stay calm when they provoke me?","You don't need to be perfect, you need a system. Judy gives you short, court-safe replies and helps you pause before you send anything. Every message you don't send in anger is one fewer for the other side to use."],["What if my evidence is already all over the place?","Most people start that way. Upload what you have, texts, emails, screenshots and documents, and the plan sorts it into one timeline with the original source attached to every item."],["What if I feel too overwhelmed to start?","Start with one thing. Upload a single message or tell Judy what happened today. The first ten minutes are enough, and she remembers where you left off."]];
+$('#faq').innerHTML=FQ.map(([q,a])=>`<div class="fq"><button>${q}<span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18242b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="fa"><div><p>${a}</p></div></div></div>`).join('');
+$$('.fq>button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+const RV=[['Chris','Primary user, EU custody case','Something a judge could actually read','It turned six months of texts and screenshots into something a judge could actually read in ten minutes. That changed the conversation in our hearing.','reviewer-friendly-dad'],['Susanne','Mother of three, New York','Attorney one day, therapist the next',"Some days I need Judy to be my attorney, analyzing custody violations with cold precision. Other days I need her to be my therapist, helping me process the trauma. She's both.",'reviewer-woman-home'],['John','Family law attorney, Arizona','Case closed','Opposing counsel tried to claim our text message evidence was fabricated. My client pulled up Custody Coach, clicked View Source, and showed the judge the original iPhone backup with a matching hash.','reviewer-man-office']];
+$('#rv').innerHTML=RV.map(r=>`<div class="rv"><i>${img(`images/${r[4]}.webp`)}</i><div><h4>${r[2]}</h4><p>${r[3]}</p><div class="rb"><span class="st">★★★★★</span><b>${r[0]}</b><small>${r[1]}</small></div></div></div>`).join('');
+/* Exit offer */
+let shown=0;function exit(){if(shown||D.disc)return;shown=1;track('exit_offer_shown');$('#exit').classList.add('show')}
+document.addEventListener('mouseleave',e=>{if(e.clientY<=0)exit()});
+if(new URLSearchParams(location.search).get('exit')==='1')setTimeout(exit,300);
+history.pushState({},'');addEventListener('popstate',()=>{exit();history.pushState({},'')});
+$('#claim').onclick=()=>{D.disc=10;track('exit_offer_accepted',{discountPercent:10});$('#exit').classList.remove('show');paint();$('#plan-first').scrollIntoView({behavior:'smooth'})};
+/* Checkout overlay */
+function openCo(){track('checkout_start',{planId:D.sel,discountPercent:D.disc});coEmail();$('#co').classList.add('show');document.body.style.overflow='hidden'}
+function closeCo(){$('#co').classList.remove('show');document.body.style.overflow=''}
+function coEmail(){const p=sel(),b=priceFor(p,0),t=priceFor(p,D.disc),u=n=>n.toFixed(2)+' USD',sv=p.orig-t,pc=Math.round(sv/p.orig*100);
+ /* TODO: replace with the buyer's real promo code */
+ const PROMO='FG43_M7K2';
+ $('#cstep').innerHTML=`<div class="ctop"><button onclick="closeCo()" aria-label="Close" id="cx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><img class="clogo" src="images/custody-coach-logo.webp" alt="Custody Coach">
+<div class="res"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg><span id="rt"></span></div>
+<h2 class="jn">Join <em>over 10,000</em> parents to protect your relationship with your kids</h2>
+<div class="ck"><div class="r"><span>Personalised Plan</span><span>${u(p.orig)}</span></div><div class="r red"><span>${Math.round((p.orig-b)/p.orig*100)}% introductory discount</span><span>-${u(p.orig-b)}</span></div>${D.disc?`<div class="r red"><span>Additional 10% discount</span><span>-${u(b-t)}</span></div>`:''}
+<div class="pr"><span>Applied promo code:</span><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.500" cy="7.500" r=".5" fill="currentColor"/></svg>${PROMO}</b></div><hr>
+<div class="tt"><span>Total</span><span>${u(t)}</span></div><div class="sv">You just saved ${u(sv)} (${pc}% off)</div>
+<div id="payment-element"><!-- Stripe Payment Element mounts here; static placeholder fields below -->
+<button type="button" class="apay" aria-label="Apple Pay"><svg width="24" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>Pay</span></button>
+<div class="fld"><label for="cn">Card number</label><input id="cn" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" style="padding-right:150px"><span class="bi" style="top:calc(50% + 12px)"><img src="images/payment-visa.svg" alt=""><img src="images/payment-mastercard.svg" alt=""><img src="images/payment-amex.svg" alt=""><img src="images/payment-jcb.svg" alt=""></span></div>
+<div class="two"><div class="fld"><label for="ex">Expiration date</label><input id="ex" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY"></div><div class="fld"><label for="cv">Security code</label><input id="cv" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC"><span class="bi" style="top:calc(50% + 12px)"><svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="#6b7c8c" stroke-width="1.6"><path d="M3 13V6a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v2M3 8h22"/><text x="12" y="21" font-family="Inter" font-size="9" font-weight="600" fill="#6b7c8c" stroke="none">123</text></svg></span></div></div></div>
+<button class="pay" id="pay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> PAY</button>
+<div class="pm"><img src="images/payment-applepay.svg" alt="applepay"><img src="images/payment-visa.svg" alt="visa"><img src="images/payment-mastercard.svg" alt="mastercard"><img src="images/payment-maestro.svg" alt="maestro"><img src="images/payment-discover.svg" alt="discover"><img src="images/payment-amex.svg" alt="amex"><img src="images/payment-mada.svg" alt="mada"><img src="images/payment-jcb.svg" alt="jcb"></div>
+<p class="fine">By clicking PAY, you authorise Custody Coach to charge your card and agree to the <a href="terms.html">Terms</a> and <a href="subscription.html">Subscription Policy</a>. <a href="privacy.html">Privacy Policy</a>.</p><hr>
+<div class="psf2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3f9308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Pay Safe &amp; Secure with Stripe</div></div>`;
+ tick();$('#cx').classList.add('ring');$('#pay').onclick=()=>{
+  track('checkout_continue',{planId:D.sel});
+  /* TODO: Stripe confirm here. On success: fire Purchase event, then upsell() */
+  const b=$('#pay');b.textContent='Processing...';b.disabled=true;setTimeout(upsell,600)}}
+function upsell(){track('Purchase',{value:priceFor(sel(),D.disc),currency:'USD',content_name:sel().name,content_ids:[D.sel]});
+ $('#cstep').innerHTML=`<div style="text-align:center"><p style="color:var(--green);font-weight:700;margin-top:24px">✓ Payment Confirmed!</p><h2 style="text-align:center">Add The Documentation Workbook</h2><p style="color:var(--body)">Six printable worksheets to turn scattered texts, missed visits and late-night notes into a calm, court-ready record for your attorney.</p><p style="font-size:32px;font-weight:700;margin-top:12px">$9.00</p><p class="fine" style="margin:0">One-time charge</p>
+<ul class="upl"><li>The First 72 Hours protocol</li><li>Factual Event Log your attorney can use</li><li>Evidence &amp; Source Index</li><li>Month-by-month Working Chronology</li><li>Attorney Consultation Prep questions</li><li>Next Actions &amp; 30-Day Plan</li></ul>
+<button class="big" id="add" style="position:static">ADD TO MY ORDER FOR $9</button><br><button class="lnk" id="no">No thanks, take me to my plan</button></div>`;
+ $('#add').onclick=()=>{/* TODO: one-click $9 charge on saved card */track('workbook_purchased',{amount:900,currency:'USD'});location.href='account.html'};
+ $('#no').onclick=()=>{location.href='account.html'}}
+paint();tick();
+</script></body></html>

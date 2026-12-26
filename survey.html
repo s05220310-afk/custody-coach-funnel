@@ -108,6 +108,16 @@ svg text{font:12px Inter,sans-serif;fill:var(--body)}
 .lead3{font-size:18px;line-height:1.65;color:var(--body);text-align:center;margin-top:24px}.note3{font-size:14px;line-height:1.6;color:var(--body);text-align:center;margin-top:24px}
 @media(max-width:359px){.h40{font-size:30px}h1{font-size:24px}.col{padding:0 12px 40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cl{stroke-dashoffset:0}.ch .bb,.ch .gd{opacity:1}}
+/* home screen: keep the whole choice above the fold on short screens */
+@media (max-height:760px){
+.pill~.h40{padding-top:14px}
+.pill{margin-top:14px}
+.pill~.lead{font-size:16px;margin-top:10px}
+.pill~.photos{margin-top:16px!important}
+.pill~.photos .ph{aspect-ratio:auto;height:clamp(140px,calc(100vh - 330px),230px);height:clamp(140px,calc(100svh - 330px),230px)}
+.pill~.photos .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pill~.lg{margin-top:12px;font-size:11px}
+}
 </style></head>
 <body><div class="col"><div id="app"></div></div>
 <script>

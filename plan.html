@@ -243,6 +243,7 @@ function coEmail(){const p=sel(),b=priceFor(p,0),t=priceFor(p,D.disc),u=n=>n.toF
 <div class="ck"><div class="r"><span>Personalised Plan</span><span>${u(p.orig)}</span></div><div class="r red"><span>${Math.round((p.orig-b)/p.orig*100)}% introductory discount</span><span>-${u(p.orig-b)}</span></div>${D.disc?`<div class="r red"><span>Additional 10% discount</span><span>-${u(b-t)}</span></div>`:''}
 <div class="pr"><span>Applied promo code:</span><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.500" cy="7.500" r=".5" fill="currentColor"/></svg>${PROMO}</b></div><hr>
 <div class="tt"><span>Total</span><span>${u(t)}</span></div><div class="sv">You just saved ${u(sv)} (${pc}% off)</div>
+${sessionStorage.getItem('custodycoach:lead')?'':EMAIL_FIELD}
 <div id="payment-element"><!-- Stripe Payment Element mounts here; static placeholder fields below -->
 <button type="button" class="apay" aria-label="Apple Pay"><svg width="24" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>Pay</span></button>
 <div class="fld"><label for="cn">Card number</label><div id="cn" class="sx" style="padding-right:150px"></div><span class="bi" style="top:calc(50% + 12px)"><img src="images/payment-visa.svg" alt=""><img src="images/payment-mastercard.svg" alt=""><img src="images/payment-amex.svg" alt=""><img src="images/payment-jcb.svg" alt=""></span></div>
@@ -258,6 +259,13 @@ function coEmail(){const p=sel(),b=priceFor(p,0),t=priceFor(p,D.disc),u=n=>n.toF
 /* Card boxes are Stripe's fields inside our design. The app sets the price */
 const stripe=window.Stripe&&Stripe('pk_test_51UqSjWGUrwEmZkjtepxzvPTag0S2OKGg2oBs0hxEQcpqfXbaBjKdqqbYwgL4D0Kx5GZNmFOKlUNF6yHSe0bQAH8000Cou5bisc');
 let card,intent={};
+/* Only shown when there is no saved survey, so we still get an email */
+const EMAIL_FIELD='<div class="fld" id="emf"><label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com"></div>';
+async function getLead(){let id=sessionStorage.getItem('custodycoach:lead');if(id)return id;
+  if(!$('#em'))$('#payment-element').insertAdjacentHTML('beforebegin',EMAIL_FIELD);
+  const email=$('#em').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('email');
+  const r=await fetch('https://custody-coach.pages.dev/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,parent_role:localStorage.getItem('custodycoach_remembered_parent')})});
+  const d=await r.json();if(!d.id)throw new Error(d.error);sessionStorage.setItem('custodycoach:lead',d.id);return d.id}
 function mountCard(){if(!stripe)return;
  const els=stripe.elements({fonts:[{cssSrc:'https://fonts.googleapis.com/css2?family=Inter&display=swap'}]});
  const style={base:{fontFamily:'Inter, sans-serif',fontSize:'17px',color:'#18242b','::placeholder':{color:'#6b7c8c'}}};
@@ -267,12 +275,13 @@ function mountCard(){if(!stripe)return;
 async function pay(){const btn=$('#pay'),err=$('#payerr');err.textContent='';
  if(!stripe){err.textContent='Payment could not load. Please refresh the page.';return}
  btn.disabled=true;
- try{const lead=sessionStorage.getItem('custodycoach:lead')||'',key=[D.sel,D.disc,lead].join();
+ try{const lead=await getLead(),key=[D.sel,D.disc,lead].join();
   if(intent.key!==key){const r=await fetch('https://custody-coach.pages.dev/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:D.sel,discount:D.disc,lead})});
    const d=await r.json();if(!d.clientSecret)throw new Error(d.error);intent={key,secret:d.clientSecret}}
-  const{error}=await stripe.confirmCardPayment(intent.secret,{payment_method:{card}});
+  const res=await stripe.confirmCardPayment(intent.secret,{payment_method:{card}}),error=res.error;
   if(error){err.textContent=error.message;btn.disabled=false;return}
-  intent={};track('purchase',{planId:D.sel});btn.textContent='PAID';alert('Payment received. Thank you.')}
- catch(e){btn.disabled=false;err.textContent=e.message==='no lead'?'Please take the quiz first so we have your email.':'Payment could not start. Please try again.'}}
+  intent={};track('purchase',{planId:D.sel});btn.textContent='PAID';location.href='https://custody-coach.pages.dev/#paid='+res.paymentIntent.client_secret}
+ catch(e){btn.disabled=false;if(e.message==='no lead'){sessionStorage.removeItem('custodycoach:lead');if(!$('#em'))$('#payment-element').insertAdjacentHTML('beforebegin',EMAIL_FIELD)}
+  err.textContent=['email','no lead','bad email'].includes(e.message)?'Please enter your email address.':'Payment could not start. Please try again.'}}
 paint();tick();
 </script></body></html>
